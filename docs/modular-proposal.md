@@ -1,6 +1,6 @@
 # Modular structure proposal
 
-For review by Aditya. Nothing here is built yet. Not legal advice.
+For review by Aditya. Nothing here is built yet. Reuse of openGym code is decided. Not legal advice.
 
 ## Goal
 Every feature is a module. You can switch one off, delete it, or rewrite it without touching the others. The core stays small.
@@ -65,22 +65,25 @@ Day rolls over at 5 am (`todayKey`). Stored field names never change. Data goes 
 
 openGym is AGPL-3.0-or-later. Copying or adapting any of its code makes your combined app a derivative work. If you give the app to anyone, or run it for others over a network, you must offer them the complete source under the AGPL, and keep copyright notices. For a single-user private app this costs little, but it ties every reused file, and anything that cannot be separated from it, to the AGPL for good. Its exercise media is licensed separately and must not be reused beyond what NOTICE.md allows. Check NOTICE.md and the licence text yourself before relying on any of this.
 
-Two clean choices:
+**Decision (2026-12-12): reuse openGym code.** Aditya chose this. What follows from it:
 
-1. **Rewrite, borrow ideas only.** Ideas, data shapes you design yourself and architecture are not copyright. Keep trck's own licence. Do not read code while writing the equivalent. Safest if you may ever want to close the source.
-2. **Adopt AGPL for the whole app.** Reuse openGym code directly, put the project under AGPL-3.0-or-later, publish source. Fastest.
+- The whole app is released under AGPL-3.0-or-later. Add a `LICENSE` file with the AGPL text, keep openGym's copyright and licence notices on every file taken from it, and say which files were changed.
+- Anyone who gets the app, or uses it over a network, must be able to get the full source. A public repo satisfies this. Do not keep a private fork running as a service for others.
+- Do not mix in anything that cannot be released under the AGPL. Your own existing trck code is yours to relicense.
+- openGym's exercise media is not AGPL. Do not copy it, see `NOTICE.md`.
+- Check `LICENSE` and `NOTICE.md` in openGym yourself before the first copy.
 
-Mixing is the trap: copying a few files and keeping the rest private is not allowed once it is distributed or served.
+Open conflict to settle: trck's rule "no server of our own" forbids using openGym's `api/`. Either keep the rule and reuse only the frontend and pure logic, or change the rule on purpose. Until Aditya says otherwise, the plan keeps the rule.
 
 Suggested mapping, by what each piece is worth:
 
 | openGym piece | Module | Suggestion |
 | --- | --- | --- |
-| `lib/progression.js`, `onerm.js`, `finish-workout.js` | training | Rewrite (small, and the rules are yours) or reuse under option 2 |
-| `lib/recovery.js` | muscles | Rewrite. trck's 48 hour and soreness rule differs |
-| `lib/sync-merge.js`, `api/sync-stamps.js` | sync | Rewrite on Supabase, or skip. Needs a server, ask first |
+| `lib/progression.js`, `onerm.js`, `finish-workout.js` | training | Reuse, with its tests |
+| `lib/recovery.js` | muscles | Reuse as a base, then change to trck's 48 hour and soreness rule |
+| `lib/sync-merge.js`, `api/sync-stamps.js` | sync | Reuse the merge logic. Needs a server to matter, ask first |
 | `api/` (node, passkeys, push) | none | Not wanted. Breaks "no server of our own" |
-| `api/coach/core` (providers, pipeline) | coach | Ideas only. trck's coach is Gemini through an Edge Function |
+| `api/coach/core` (providers, pipeline) | coach | Reuse the pipeline and prompts. Keep the Gemini Edge Function as the provider |
 | Capacitor shells, watch apps | none yet | Later, as a wrapper around the same web build |
 | `catalogue/` exercises | training | Do not reuse media. Text and data need a separate licence check |
 | `mcp/` | none | Optional later module |
@@ -90,9 +93,9 @@ Suggested mapping, by what each piece is worth:
 2. Move one small module first (water), then the rest one per commit.
 3. Add the import boundary check.
 4. Make score read module `score.max`, with tests.
-5. Decide reuse or rewrite for openGym pieces, then proceed.
+5. Copy openGym pieces one module at a time, with notices, and add the LICENSE.
 
 ## Questions for Aditya
-1. Rewrite (keep your licence) or adopt AGPL and reuse openGym code?
+1. Keep "no server of our own", reusing only the frontend and pure logic?
 2. Do you want the web app only, or also a phone wrapper later?
-3. Name for the new GitHub repo, and public or private? I have not created one.
+3. Name for the new GitHub repo, and public (needed for AGPL) or private? I have not created one and will not push anywhere new until you name it.
