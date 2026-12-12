@@ -95,6 +95,6 @@ Suggested mapping, by what each piece is worth:
 4. Make score read module `score.max`, with tests.
 5. Copy openGym pieces one module at a time, with notices, and add the LICENSE.
 
-## Questions for Aditya
-1. Do you want the web app only, or also a phone wrapper later?
-2. Name for the new GitHub repo, and public (needed for AGPL) or private? I have not created one and will not push anywhere new until you name it.
+## Decisions and open items
+- Decided: no phone wrapper for now. The app is a web link added to the phone home screen (PWA). Revisit later.
+- Decided: repo is named `trck-modular`, public. Aditya must create it (this session cannot). Nothing is pushed there yet.
