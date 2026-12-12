@@ -73,7 +73,7 @@ openGym is AGPL-3.0-or-later. Copying or adapting any of its code makes your com
 - openGym's exercise media is not AGPL. Do not copy it, see `NOTICE.md`.
 - Check `LICENSE` and `NOTICE.md` in openGym yourself before the first copy.
 
-Open conflict to settle: trck's rule "no server of our own" forbids using openGym's `api/`. Either keep the rule and reuse only the frontend and pure logic, or change the rule on purpose. Until Aditya says otherwise, the plan keeps the rule.
+**Decision (2026-12-12): no server.** Aditya chose to keep trck's rule "no server of our own". Reuse openGym's frontend and pure logic only. Data stays on the device, and the app deploys as a static build on GitHub Pages. openGym's `api/` is not used, so its sync, passkeys, push and server coach are out.
 
 Suggested mapping, by what each piece is worth:
 
@@ -96,6 +96,5 @@ Suggested mapping, by what each piece is worth:
 5. Copy openGym pieces one module at a time, with notices, and add the LICENSE.
 
 ## Questions for Aditya
-1. Keep "no server of our own", reusing only the frontend and pure logic?
-2. Do you want the web app only, or also a phone wrapper later?
-3. Name for the new GitHub repo, and public (needed for AGPL) or private? I have not created one and will not push anywhere new until you name it.
+1. Do you want the web app only, or also a phone wrapper later?
+2. Name for the new GitHub repo, and public (needed for AGPL) or private? I have not created one and will not push anywhere new until you name it.

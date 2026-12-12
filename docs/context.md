@@ -16,6 +16,6 @@ Plan tab, Your data: "Download backup" saves all data as one plain JSON file, "R
 ## Decisions so far
 - Free only, no server of our own, no required API key. The trainer only adds to the log after Aditya agrees, and never deletes.
 - Stored field names never change. New fields are optional and defaulted in `normDay`.
-- Modular structure is proposed in `docs/modular-proposal.md`. Not built. Waiting on: phone wrapper yes or no, GitHub repo name, and whether to keep "no server of our own".
+- Modular structure is proposed in `docs/modular-proposal.md`. Not built. Waiting on: phone wrapper yes or no, GitHub repo name, and the repo name. Decided: no server of our own, so only openGym's frontend and pure logic are reused, data on the device, static build on GitHub Pages.
 - Decision 2026-12-12: Aditya chose to reuse openGym code, so the new app is AGPL-3.0-or-later (see modular-proposal.md). openGym (AGPL-3.0) was cloned, at `../opengym` in the old session. It is not part of this repo yet. Its summary is in its own `NOTES.md`, which is not saved anywhere permanent. Its exercise media must not be reused.
 - Running openGym needs its own api server, so a free phone link for it is not settled. Needs Aditya to create a repo (and enable Pages) before it can be tried.
