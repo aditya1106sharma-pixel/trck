@@ -27,7 +27,7 @@ A web app for a friend's gym, built next to TRCK. Members fill a public join for
 - Phones are stored as +91XXXXXXXXXX via `normalizePhone`
 - Never rename a column. Add new ones as nullable with a default, in a new migration file, with tests
 - The app never sends a message by itself. It fills a template, the owner presses send
-- No paid service, SMS or WhatsApp API without asking Aditya
+- No paid service, SMS or WhatsApp API without asking Aditya and Nikita
 - Same design rules as TRCK: read `docs/design-brief.md`. Plain words, no emoji, 44 px targets, works at 360 px, light and dark
 
 ## Debugging
